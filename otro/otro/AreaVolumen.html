@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Área y Volumen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        #calcularBtn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+        
+        #calcularBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        #limpiarBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #limpiarBtn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .resultados {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .resultados h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .resultado-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .resultado-item label {
+            width: 180px;
+            margin-bottom: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .resultado-item input {
+            flex: 1;
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .formulas {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+        }
+        
+        .formulas h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .formula-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .formula-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .alerta {
+            background-color: #ffeaa7;
+            color: #d35400;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .visualizacion {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .circulo, .esfera {
+            display: inline-block;
+            margin: 0 20px;
+            text-align: center;
+        }
+        
+        .circulo div, .esfera div {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .circulo div {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .esfera div {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 480px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .visualizacion {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ÁREA DE UN CÍRCULO Y VOLUMEN DE UNA ESFERA</h2>
+        
+        <form id="calculadoraForm">
+            <div class="form-group">
+                <label for="radio">Radio (r):</label>
+                <input type="number" id="radio" min="0.1" step="0.1" required>
+                <small style="color: #7f8c8d; font-size: 12px;">*El radio debe ser mayor a 0</small>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" id="calcularBtn">Calcular</button>
+                <button type="reset" id="limpiarBtn">Limpiar</button>
+            </div>
+        </form>
+        
+        <div class="alerta" id="alerta"></div>
+        
+        <div class="resultados">
+            <h3>Resultados</h3>
+            
+            <div class="resultado-item">
+                <label for="area">Área del Círculo:</label>
+                <input type="text" id="area" readonly>
+            </div>
+            
+            <div class="resultado-item">
+                <label for="volumen">Volumen de la Esfera:</label>
+                <input type="text" id="volumen" readonly>
+            </div>
+            
+            <div class="visualizacion">
+                <div class="circulo">
+                    <div>A = πr²</div>
+                    <span>Círculo</span>
+                </div>
+                <div class="esfera">
+                    <div>V = 4/3πr³</div>
+                    <span>Esfera</span>
+                </div>
+            </div>
+            
+            <div class="formulas">
+                <h4>Fórmulas Utilizadas</h4>
+                <div class="formula-item">Área del círculo = π × r²</div>
+                <div class="formula-item">Volumen de la esfera = (4/3) × π × r³</div>
+                <div class="formula-item">π (Pi) ≈ 3.141592653589793</div>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p><strong>Nota:</strong> El área se calcula para un círculo bidimensional, mientras que el volumen se calcula para una esfera tridimensional. Ambos cálculos utilizan el mismo valor del radio.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calcularBtn').addEventListener('click', calculaAreaVolumen);
+        document.getElementById('limpiarBtn').addEventListener('click', limpiarResultados);
+        
+        function calculaAreaVolumen(){
+            // Ocultar alerta previa
+            document.getElementById('alerta').style.display = 'none';
+            
+            let r = parseFloat(document.getElementById("radio").value);
+            
+            // Validar radio
+            if (isNaN(r)) {
+                mostrarAlerta("Por favor, ingresa un valor numérico válido para el radio");
+                return;
+            }
+            
+            if(r <= 0){
+                mostrarAlerta("El radio debe ser un número mayor a cero");
+                return;
+            }
+            
+            // Calcular área del círculo (πr²)
+            let area = Math.PI * Math.pow(r, 2);
+            
+            // Calcular volumen de la esfera (4/3πr³)
+            let volumen = (4/3) * Math.PI * Math.pow(r, 3);
+            
+            // Mostrar resultados
+            document.getElementById("area").value = area.toFixed(2);
+            document.getElementById("volumen").value = volumen.toFixed(2);
+        }
+        
+        function mostrarAlerta(mensaje) {
+            let alerta = document.getElementById('alerta');
+            alerta.textContent = mensaje;
+            alerta.style.display = 'block';
+        }
+        
+        function limpiarResultados() {
+            document.getElementById("area").value = "";
+            document.getElementById("volumen").value = "";
+            document.getElementById('alerta').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Raíces - Ecuación Cuadrática</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border-radius: 2px;
+        }
+        
+        .ecuacion {
+            text-align: center;
+            font-size: 22px;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        #calcularBtn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        #calcularBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        #limpiarBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #limpiarBtn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .resultados {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #6a11cb;
+        }
+        
+        .resultados h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .raiz {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .raiz label {
+            width: 80px;
+            margin-bottom: 0;
+            color: #6a11cb;
+            font-weight: bold;
+        }
+        
+        .raiz input {
+            flex: 1;
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .discriminante {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .alerta {
+            background-color: #ffeaa7;
+            color: #d35400;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 480px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>CALCULA RAÍCES DE ECUACIÓN DE SEGUNDO GRADO</h2>
+        
+        <div class="ecuacion">ax² + bx + c = 0</div>
+        
+        <form id="ecuacionForm">
+            <div class="form-group">
+                <label for="coefA">Coeficiente a:</label>
+                <input type="number" id="coefA" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="coefB">Coeficiente b:</label>
+                <input type="number" id="coefB" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="coefC">Coeficiente c:</label>
+                <input type="number" id="coefC" step="any" required>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" id="calcularBtn">Calcular raíces</button>
+                <button type="reset" id="limpiarBtn">Limpiar</button>
+            </div>
+        </form>
+        
+        <div class="alerta" id="alerta"></div>
+        
+        <div class="resultados">
+            <h3>Resultados</h3>
+            
+            <div class="raiz">
+                <label for="raiz1">Raíz X₁:</label>
+                <input type="text" id="raiz1" readonly>
+            </div>
+            
+            <div class="raiz">
+                <label for="raiz2">Raíz X₂:</label>
+                <input type="text" id="raiz2" readonly>
+            </div>
+            
+            <div class="discriminante" id="discriminanteInfo">
+                Discriminante: Δ = b² - 4ac
+            </div>
+        </div>
+        
+        <div class="info">
+            <p><strong>Nota:</strong> Para ecuaciones con discriminante negativo (Δ < 0), las raíces son números complejos y no se pueden representar como números reales.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calcularBtn').addEventListener('click', calculaRaices);
+        document.getElementById('limpiarBtn').addEventListener('click', limpiarResultados);
+        
+        function calculaRaices() {
+            // Ocultar alerta previa
+            document.getElementById('alerta').style.display = 'none';
+            
+            // Obtener valores
+            let a = parseFloat(document.getElementById("coefA").value);
+            let b = parseFloat(document.getElementById("coefB").value);
+            let c = parseFloat(document.getElementById("coefC").value);
+            
+            // Validar que a no sea cero
+            if (a === 0) {
+                mostrarAlerta("El coeficiente 'a' no puede ser cero en una ecuación cuadrática.");
+                return;
+            }
+            
+            // Calcular discriminante
+            let discriminante = b*b - 4*a*c;
+            
+            // Mostrar información del discriminante
+            document.getElementById('discriminanteInfo').textContent = 
+                `Discriminante: Δ = ${discriminante.toFixed(2)}`;
+            
+            // Calcular raíces según el discriminante
+            if (discriminante < 0) {
+                let parteReal = (-b / (2*a)).toFixed(2);
+                let parteImaginaria = (Math.sqrt(-discriminante) / (2*a)).toFixed(2);
+                
+                document.getElementById("raiz1").value = `${parteReal} + ${parteImaginaria}i`;
+                document.getElementById("raiz2").value = `${parteReal} - ${parteImaginaria}i`;
+                
+                mostrarAlerta("Las raíces son complejas (números imaginarios)");
+            } else {
+                let raiz1 = (-b + Math.sqrt(discriminante)) / (2*a);
+                let raiz2 = (-b - Math.sqrt(discriminante)) / (2*a);
+                
+                document.getElementById("raiz1").value = raiz1.toFixed(4);
+                document.getElementById("raiz2").value = raiz2.toFixed(4);
+            }
+        }
+        
+        function mostrarAlerta(mensaje) {
+            let alerta = document.getElementById('alerta');
+            alerta.textContent = mensaje;
+            alerta.style.display = 'block';
+        }
+        
+        function limpiarResultados() {
+            document.getElementById("raiz1").value = "";
+            document.getElementById("raiz2").value = "";
+            document.getElementById('alerta').style.display = 'none';
+            document.getElementById('discriminanteInfo').textContent = "Discriminante: Δ = b² - 4ac";
+        }
+    </script>
+</body>
+</html>

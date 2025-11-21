@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Grupo Etario</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus, input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        #mostrarBtn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+        
+        #mostrarBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        #limpiarBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #limpiarBtn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .resultado-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .resultado-container h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .grupo-display {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .grupo-display label {
+            width: 150px;
+            margin-bottom: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .grupo-display input {
+            flex: 1;
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        .edad-display {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .clasificacion {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+        }
+        
+        .clasificacion h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .rango {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        .rango:last-child {
+            border-bottom: none;
+        }
+        
+        .rango-etario {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .rango-edad {
+            color: #7f8c8d;
+        }
+        
+        .alerta {
+            background-color: #ffeaa7;
+            color: #d35400;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 480px) {
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>GRUPO ETARIO</h2>
+        
+        <form id="ageForm">
+            <div class="form-group">
+                <label for="ageInput">Ingrese la edad:</label>
+                <input type="number" id="ageInput" min="0" max="120" required>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" id="mostrarBtn">Mostrar Grupo</button>
+                <button type="reset" id="limpiarBtn">Limpiar</button>
+            </div>
+        </form>
+        
+        <div class="alerta" id="alerta"></div>
+        
+        <div class="resultado-container">
+            <h3>Resultado</h3>
+            
+            <div class="grupo-display">
+                <label for="result">Grupo Etario:</label>
+                <input type="text" id="result" readonly>
+            </div>
+            
+            <div class="edad-display" id="edadDisplay">
+                Ingresa una edad para ver el resultado
+            </div>
+            
+            <div class="clasificacion">
+                <h4>Clasificación por Edad</h4>
+                <div class="rango">
+                    <span class="rango-etario">Niño</span>
+                    <span class="rango-edad">0 - 11 años</span>
+                </div>
+                <div class="rango">
+                    <span class="rango-etario">Adolescente</span>
+                    <span class="rango-edad">12 - 18 años</span>
+                </div>
+                <div class="rango">
+                    <span class="rango-etario">Joven</span>
+                    <span class="rango-edad">19 - 30 años</span>
+                </div>
+                <div class="rango">
+                    <span class="rango-etario">Adulto</span>
+                    <span class="rango-edad">31 - 59 años</span>
+                </div>
+                <div class="rango">
+                    <span class="rango-etario">Tercera Edad</span>
+                    <span class="rango-edad">60+ años</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p><strong>Nota:</strong> La clasificación por grupos etarios ayuda a entender las diferentes etapas del desarrollo humano y sus características particulares.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mostrarBtn').addEventListener('click', mostrarGrupoEtario);
+        document.getElementById('limpiarBtn').addEventListener('click', limpiarResultados);
+        
+        function obtenerGrupoEtario(edad) {
+            if (edad >= 0 && edad <= 11) {
+                return "Niño";
+            } else if (edad >= 12 && edad <= 18) {
+                return "Adolescente";
+            } else if (edad >= 19 && edad <= 30) {
+                return "Joven";
+            } else if (edad >= 31 && edad <= 59) {
+                return "Adulto";
+            } else if (edad >= 60) {
+                return "Tercera Edad";
+            } else {
+                return "Edad inválida";
+            }
+        }
+
+        function mostrarGrupoEtario() {
+            // Ocultar alerta previa
+            document.getElementById('alerta').style.display = 'none';
+            
+            const edadInput = document.getElementById("ageInput");
+            const edad = parseInt(edadInput.value);
+            
+            // Validar entrada
+            if (isNaN(edad)) {
+                mostrarAlerta("Por favor, ingresa una edad válida");
+                return;
+            }
+            
+            if (edad < 0) {
+                mostrarAlerta("La edad no puede ser un número negativo");
+                return;
+            }
+            
+            if (edad > 120) {
+                mostrarAlerta("Por favor, ingresa una edad razonable (máximo 120 años)");
+                return;
+            }
+            
+            const grupoEtario = obtenerGrupoEtario(edad);
+            document.getElementById("result").value = grupoEtario;
+            
+            // Mostrar información adicional
+            document.getElementById('edadDisplay').textContent = `Edad ingresada: ${edad} años`;
+        }
+        
+        function mostrarAlerta(mensaje) {
+            let alerta = document.getElementById('alerta');
+            alerta.textContent = mensaje;
+            alerta.style.display = 'block';
+        }
+        
+        function limpiarResultados() {
+            document.getElementById("result").value = "";
+            document.getElementById('edadDisplay').textContent = "Ingresa una edad para ver el resultado";
+            document.getElementById('alerta').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Plan de Ahorro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 800px;
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section h3 i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+        
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .radio-option:hover {
+            border-color: #667eea;
+            background-color: #e8f4f8;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .radio-option label {
+            cursor: pointer;
+            font-weight: 500;
+            color: #34495e;
+            flex: 1;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus, input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #calcularBtn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+        
+        #calcularBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        #limpiarBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        #limpiarBtn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .resultados {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #27ae60;
+            display: none;
+        }
+        
+        .resultados h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .resultado-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .resultado-item {
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .resultado-item h4 {
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .resultado-item .valor {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .resumen-ahorro {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+        }
+        
+        .resumen-ahorro h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .barra-progreso {
+            width: 100%;
+            height: 25px;
+            background-color: #e9ecef;
+            border-radius: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progreso {
+            height: 100%;
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+            border-radius: 12px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .alerta {
+            background-color: #ffeaa7;
+            color: #d35400;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .meta-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .resultado-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Plan de Ahorro</h1>
+        <p class="subtitle">Planifica tus ahorros para alcanzar tus metas financieras</p>
+        
+        <form id="ahorroForm">
+            <!-- Sección 1: Tipo de Meta -->
+            <div class="form-section">
+                <h3><span class="meta-icon">🎯</span> Selecciona tu Meta de Ahorro</h3>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="metaViaje" name="tipoMeta" value="viaje" required>
+                        <label for="metaViaje">Viaje de Vacaciones</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="metaAuto" name="tipoMeta" value="auto" required>
+                        <label for="metaAuto">Compra de Auto</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="metaCasa" name="tipoMeta" value="casa" required>
+                        <label for="metaCasa">Enganche para Casa</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="metaEstudios" name="tipoMeta" value="estudios" required>
+                        <label for="metaEstudios">Estudios Universitarios</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="metaEmergencia" name="tipoMeta" value="emergencia" required>
+                        <label for="metaEmergencia">Fondo de Emergencia</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="metaOtro" name="tipoMeta" value="otro" required>
+                        <label for="metaOtro">Otra Meta</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 2: Detalles de la Meta -->
+            <div class="form-section">
+                <h3><span class="meta-icon">💰</span> Detalles de tu Meta</h3>
+                <div class="input-group">
+                    <label for="montoMeta">Monto total que deseas ahorrar ($):</label>
+                    <input type="number" id="montoMeta" min="100" step="100" required>
+                </div>
+                <div class="input-group">
+                    <label for="plazo">Plazo para alcanzar tu meta (meses):</label>
+                    <input type="number" id="plazo" min="1" max="120" required>
+                </div>
+                <div class="input-group">
+                    <label for="ahorroInicial">Ahorro inicial ($):</label>
+                    <input type="number" id="ahorroInicial" min="0" step="100">
+                </div>
+            </div>
+            
+            <!-- Sección 3: Estrategia de Ahorro -->
+            <div class="form-section">
+                <h3><span class="meta-icon">📈</span> Estrategia de Ahorro</h3>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="estrategiaMensual" name="estrategia" value="mensual" required>
+                        <label for="estrategiaMensual">Ahorro Mensual Fijo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="estrategiaQuincenal" name="estrategia" value="quincenal" required>
+                        <label for="estrategiaQuincenal">Ahorro Quincenal Fijo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="estrategiaVariable" name="estrategia" value="variable" required>
+                        <label for="estrategiaVariable">Ahorro Variable (% de ingresos)</label>
+                    </div>
+                </div>
+                
+                <div id="campoAhorroMensual" class="input-group" style="display: none;">
+                    <label for="montoAhorroMensual">Monto a ahorrar mensualmente ($):</label>
+                    <input type="number" id="montoAhorroMensual" min="10" step="10">
+                </div>
+                
+                <div id="campoPorcentaje" class="input-group" style="display: none;">
+                    <label for="porcentajeAhorro">Porcentaje de ingresos a ahorrar (%):</label>
+                    <input type="number" id="porcentajeAhorro" min="1" max="100" step="1">
+                </div>
+                
+                <div id="campoIngresos" class="input-group" style="display: none;">
+                    <label for="ingresosMensuales">Ingresos mensuales ($):</label>
+                    <input type="number" id="ingresosMensuales" min="100" step="100">
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" id="calcularBtn">Calcular Plan de Ahorro</button>
+                <button type="reset" id="limpiarBtn">Limpiar Formulario</button>
+            </div>
+        </form>
+        
+        <div class="alerta" id="alerta"></div>
+        
+        <div class="resultados" id="resultados">
+            <h2>Tu Plan de Ahorro Personalizado</h2>
+            
+            <div class="resultado-grid">
+                <div class="resultado-item">
+                    <h4>Meta Seleccionada</h4>
+                    <div class="valor" id="resultMeta">-</div>
+                </div>
+                <div class="resultado-item">
+                    <h4>Ahorro Mensual Requerido</h4>
+                    <div class="valor" id="resultAhorroMensual">-</div>
+                </div>
+                <div class="resultado-item">
+                    <h4>Plazo Total</h4>
+                    <div class="valor" id="resultPlazo">-</div>
+                </div>
+                <div class="resultado-item">
+                    <h4>Monto Total</h4>
+                    <div class="valor" id="resultMontoTotal">-</div>
+                </div>
+            </div>
+            
+            <div class="resumen-ahorro">
+                <h3>Progreso de tu Meta</h3>
+                <div class="barra-progreso">
+                    <div class="progreso" id="barraProgreso" style="width: 0%">0%</div>
+                </div>
+                <p id="textoProgreso">Completa el formulario para ver tu progreso</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Referencias a elementos del DOM
+        const calcularBtn = document.getElementById('calcularBtn');
+        const limpiarBtn = document.getElementById('limpiarBtn');
+        const resultados = document.getElementById('resultados');
+        const alerta = document.getElementById('alerta');
+        
+        // Mostrar/ocultar campos según la estrategia seleccionada
+        document.querySelectorAll('input[name="estrategia"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('campoAhorroMensual').style.display = 'none';
+                document.getElementById('campoPorcentaje').style.display = 'none';
+                document.getElementById('campoIngresos').style.display = 'none';
+                
+                if (this.value === 'mensual' || this.value === 'quincenal') {
+                    document.getElementById('campoAhorroMensual').style.display = 'block';
+                } else if (this.value === 'variable') {
+                    document.getElementById('campoPorcentaje').style.display = 'block';
+                    document.getElementById('campoIngresos').style.display = 'block';
+                }
+            });
+        });
+        
+        // Calcular plan de ahorro
+        calcularBtn.addEventListener('click', function() {
+            // Ocultar alerta previa
+            alerta.style.display = 'none';
+            
+            // Obtener valores del formulario
+            const tipoMeta = document.querySelector('input[name="tipoMeta"]:checked');
+            const montoMeta = parseFloat(document.getElementById('montoMeta').value);
+            const plazo = parseInt(document.getElementById('plazo').value);
+            const ahorroInicial = parseFloat(document.getElementById('ahorroInicial').value) || 0;
+            const estrategia = document.querySelector('input[name="estrategia"]:checked');
+            
+            // Validaciones
+            if (!tipoMeta || !montoMeta || !plazo || !estrategia) {
+                mostrarAlerta('Por favor, completa todos los campos obligatorios.');
+                return;
+            }
+            
+            if (montoMeta <= 0 || plazo <= 0) {
+                mostrarAlerta('El monto y el plazo deben ser valores positivos.');
+                return;
+            }
+            
+            let ahorroMensual = 0;
+            
+            // Calcular ahorro mensual según la estrategia seleccionada
+            if (estrategia.value === 'mensual' || estrategia.value === 'quincenal') {
+                ahorroMensual = parseFloat(document.getElementById('montoAhorroMensual').value);
+                if (!ahorroMensual || ahorroMensual <= 0) {
+                    mostrarAlerta('Por favor, ingresa un monto de ahorro válido.');
+                    return;
+                }
+                
+                // Si es quincenal, multiplicar por 2 para obtener el mensual
+                if (estrategia.value === 'quincenal') {
+                    ahorroMensual *= 2;
+                }
+            } else if (estrategia.value === 'variable') {
+                const porcentaje = parseFloat(document.getElementById('porcentajeAhorro').value);
+                const ingresos = parseFloat(document.getElementById('ingresosMensuales').value);
+                
+                if (!porcentaje || !ingresos || porcentaje <= 0 || ingresos <= 0) {
+                    mostrarAlerta('Por favor, ingresa un porcentaje e ingresos válidos.');
+                    return;
+                }
+                
+                ahorroMensual = ingresos * (porcentaje / 100);
+            }
+            
+            // Calcular si el plan es viable
+            const montoRestante = montoMeta - ahorroInicial;
+            const ahorroTotalNecesario = montoRestante / plazo;
+            
+            // Verificar si el ahorro mensual es suficiente
+            if (ahorroMensual < ahorroTotalNecesario) {
+                const mesesExtras = Math.ceil(montoRestante / ahorroMensual);
+                mostrarAlerta(`Con tu plan actual, necesitarás ${mesesExtras} meses para alcanzar tu meta (en lugar de ${plazo}). Considera aumentar tu ahorro mensual.`, 'info');
+            }
+            
+            // Calcular porcentaje de progreso
+            const porcentajeProgreso = Math.min((ahorroInicial / montoMeta) * 100, 100);
+            
+            // Mostrar resultados
+            document.getElementById('resultMeta').textContent = obtenerNombreMeta(tipoMeta.value);
+            document.getElementById('resultAhorroMensual').textContent = `$${ahorroMensual.toFixed(2)}`;
+            document.getElementById('resultPlazo').textContent = `${plazo} meses`;
+            document.getElementById('resultMontoTotal').textContent = `$${montoMeta.toFixed(2)}`;
+            
+            // Actualizar barra de progreso
+            const barraProgreso = document.getElementById('barraProgreso');
+            barraProgreso.style.width = `${porcentajeProgreso}%`;
+            barraProgreso.textContent = `${porcentajeProgreso.toFixed(1)}%`;
+            
+            document.getElementById('textoProgreso').textContent = 
+                `Has completado el ${porcentajeProgreso.toFixed(1)}% de tu meta. ${ahorroInicial > 0 ? '¡Sigue así!' : '¡Comienza hoy mismo!'}`;
+            
+            // Mostrar sección de resultados
+            resultados.style.display = 'block';
+        });
+        
+        // Limpiar formulario
+        limpiarBtn.addEventListener('click', function() {
+            resultados.style.display = 'none';
+            alerta.style.display = 'none';
+            document.getElementById('campoAhorroMensual').style.display = 'none';
+            document.getElementById('campoPorcentaje').style.display = 'none';
+            document.getElementById('campoIngresos').style.display = 'none';
+        });
+        
+        // Función para obtener el nombre de la meta
+        function obtenerNombreMeta(valor) {
+            const metas = {
+                'viaje': 'Viaje de Vacaciones',
+                'auto': 'Compra de Auto',
+                'casa': 'Enganche para Casa',
+                'estudios': 'Estudios Universitarios',
+                'emergencia': 'Fondo de Emergencia',
+                'otro': 'Meta Personalizada'
+            };
+            return metas[valor] || 'Meta no especificada';
+        }
+        
+        // Función para mostrar alertas
+        function mostrarAlerta(mensaje, tipo = 'error') {
+            alerta.textContent = mensaje;
+            alerta.style.display = 'block';
+            
+            if (tipo === 'info') {
+                alerta.style.backgroundColor = '#d4edda';
+                alerta.style.color = '#155724';
+                alerta.style.border = '1px solid #c3e6cb';
+            } else {
+                alerta.style.backgroundColor = '#ffeaa7';
+                alerta.style.color = '#d35400';
+                alerta.style.border = '1px solid #f5c6cb';
+            }
+        }
+    </script>
+</body>
+</html>
